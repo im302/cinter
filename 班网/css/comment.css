@@ -1,0 +1,101 @@
+/* ========== comment.css ========== */
+.page-main {
+  flex: 1; padding: 2rem 1.5rem;
+  max-width: 800px; width: 100%; margin: 0 auto;
+}
+.page-header { margin-bottom: 1.8rem; }
+.page-header h1 {
+  font-size: 1.8rem; color: #1e3e5c;
+  display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem;
+}
+.page-header h1 i { color: #5c6bc0; }
+.page-header p { color: #6a8aa8; font-size: 0.95rem; }
+
+/* 发帖区 */
+.post-box {
+  background: #fff; border-radius: 18px; padding: 1.3rem 1.4rem;
+  border: 1px solid rgba(200, 215, 230, 0.5);
+  box-shadow: 0 4px 14px rgba(30, 62, 92, 0.06);
+  margin-bottom: 1.8rem;
+}
+.post-box-header {
+  font-size: 0.92rem; font-weight: 600; color: #5c6bc0;
+  margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.4rem;
+}
+.post-box textarea {
+  width: 100%; min-height: 90px; border: 1.5px solid #d4e0ec;
+  border-radius: 12px; padding: 0.8rem 1rem; font-size: 0.95rem;
+  color: #1e3e5c; resize: vertical; outline: none;
+  transition: all 0.18s ease; font-family: inherit;
+}
+.post-box textarea:focus {
+  border-color: #5c6bc0; background: #fff;
+  box-shadow: 0 0 0 4px rgba(92, 107, 192, 0.1);
+}
+.post-box-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 0.8rem;
+}
+.post-count { font-size: 0.8rem; color: #8aa3ba; }
+.btn-post {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.55rem 1.4rem; border-radius: 40px; border: none;
+  background: #5c6bc0; color: #fff; font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+}
+.btn-post:hover { background: #4a58a8; transform: translateY(-1px); }
+.btn-post:active { transform: scale(0.97); }
+
+/* 帖子列表 */
+.comment-list { display: flex; flex-direction: column; gap: 1rem; }
+
+.comment-item {
+  background: #fff; border-radius: 18px; padding: 1.3rem 1.4rem;
+  border: 1px solid rgba(200, 215, 230, 0.5);
+  box-shadow: 0 4px 14px rgba(30, 62, 92, 0.06);
+  animation: cmtFade 0.35s ease both;
+}
+@keyframes cmtFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.comment-head {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+.comment-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #5c6bc0, #3e7bb6);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
+}
+.comment-meta { flex: 1; }
+.comment-author { font-size: 0.9rem; font-weight: 600; color: #1e3e5c; }
+.comment-time { font-size: 0.78rem; color: #8aa3ba; }
+.comment-content {
+  font-size: 0.92rem; color: #4f6f8c; line-height: 1.7;
+  word-break: break-word;
+}
+.comment-actions {
+  display: flex; gap: 1rem; margin-top: 0.8rem;
+  padding-top: 0.7rem; border-top: 1px dashed #e4eef8;
+}
+.comment-actions button {
+  background: none; border: none; cursor: pointer;
+  font-size: 0.82rem; color: #8aa3ba;
+  display: flex; align-items: center; gap: 0.3rem;
+  transition: color 0.15s;
+}
+.comment-actions button:hover { color: #5c6bc0; }
+.comment-actions button.liked { color: #e07a5f; }
+
+.comment-empty {
+  text-align: center; padding: 3rem 1rem; color: #8aa3ba;
+}
+.comment-empty i { font-size: 2.5rem; opacity: 0.5; margin-bottom: 0.8rem; }
+
+@media (max-width: 520px) {
+  .page-main { padding: 1.3rem 1rem; }
+  .page-header h1 { font-size: 1.4rem; }
+}

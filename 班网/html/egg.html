@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🥚 彩蛋 · 班级网站</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../css/taskbar.css">
+  <link rel="stylesheet" href="../css/egg.css">
+</head>
+<body>
+
+  <!-- ========== 任务栏 ========== -->
+  <header class="taskbar">
+    <a href="index.html" class="taskbar-brand">
+      <i class="fas fa-graduation-cap"></i>
+      <span>班级·任务栏</span>
+    </a>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>主页</span></a></li>
+      <li class="nav-item"><a href="news.html" class="nav-link"><i class="fas fa-newspaper"></i><span>八卦</span></a></li>
+      <li class="nav-item"><a href="score.html" class="nav-link"><i class="fas fa-chart-simple"></i><span>分数</span></a></li>
+      <li class="nav-item"><a href="comment.html" class="nav-link"><i class="fas fa-comments"></i><span>论坛</span></a></li>
+      <li class="nav-item"><a href="homework.html" class="nav-link"><i class="fas fa-book-open"></i><span>作业</span></a></li>
+      <li class="nav-item"><a href="up.html" class="nav-link"><i class="fas fa-cloud-upload-alt"></i><span>上传</span></a></li>
+      <li class="nav-item"><a href="down.html" class="nav-link"><i class="fas fa-cloud-download-alt"></i><span>下载</span></a></li>
+      <li class="nav-item login"><a href="login.html" class="nav-link"><i class="fas fa-right-to-bracket"></i><span>登录</span></a></li>
+    </ul>
+  </header>
+
+  <!-- ========== 彩蛋主体 ========== -->
+  <main class="egg-main">
+
+    <!-- 彩蛋舞台 -->
+    <section class="egg-stage" id="eggStage">
+      <!-- 漂浮装饰 -->
+      <div class="egg-deco">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-bolt"></i>
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+        <i class="fas fa-crown"></i>
+      </div>
+
+      <!-- 彩蛋本体 -->
+      <div class="egg-emoji" id="eggEmoji" title="多点几下试试？">🥚</div>
+
+      <h1 class="egg-title" id="eggTitle">神秘彩蛋</h1>
+      <p class="egg-hint" id="eggHint">
+        点击上面的蛋，看看会发生什么？
+      </p>
+
+      <!-- 进度条 -->
+      <div class="egg-progress">
+        <div class="egg-progress-bar" id="eggProgressBar"></div>
+      </div>
+      <p class="egg-progress-text" id="eggProgressText">0 / 5</p>
+
+      <!-- 操作区（破壳后显示） -->
+      <div class="egg-actions" id="eggActions">
+        <button type="button" class="egg-btn primary" id="eggEnterBtn">
+          <i class="fas fa-door-open"></i> 进入彩蛋世界
+        </button>
+      </div>
+
+      <!-- 管理员跳转入口（隐藏，满足条件时显示） -->
+      <div class="egg-admin" id="eggAdmin" hidden>
+        <p class="egg-admin-tip">
+          <i class="fas fa-shield-halved"></i>
+          检测到管理员权限
+        </p>
+        <button type="button" class="egg-btn admin" id="eggAdminBtn">
+          <i class="fas fa-user-shield"></i> 进入管理员后台
+        </button>
+      </div>
+    </section>
+
+    <!-- 彩蛋结果弹窗 -->
+    <div class="egg-modal" id="eggModal" hidden>
+      <div class="egg-modal-card">
+        <div class="egg-modal-icon">🎉</div>
+        <h2 id="eggModalTitle">恭喜发现彩蛋！</h2>
+        <p id="eggModalText">你是第 <strong id="eggModalCount">--</strong> 位发现者。</p>
+        <button type="button" class="egg-btn primary" id="eggModalClose">
+          <i class="fas fa-check"></i> 收下祝福
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../js/taskbar.js"></script>
+  <script src="../js/egg.js"></script>
+</body>
+</html>

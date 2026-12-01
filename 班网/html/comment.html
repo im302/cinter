@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>论坛 · 班级网站</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../css/taskbar.css">
+  <link rel="stylesheet" href="../css/comment.css">
+</head>
+<body>
+  <header class="taskbar">
+    <a href="index.html" class="taskbar-brand"><i class="fas fa-graduation-cap"></i><span>班级·任务栏</span></a>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>主页</span></a></li>
+      <li class="nav-item"><a href="news.html" class="nav-link"><i class="fas fa-newspaper"></i><span>八卦</span></a></li>
+      <li class="nav-item"><a href="score.html" class="nav-link"><i class="fas fa-chart-simple"></i><span>分数</span></a></li>
+      <li class="nav-item"><a href="comment.html" class="nav-link"><i class="fas fa-comments"></i><span>论坛</span></a></li>
+      <li class="nav-item"><a href="homework.html" class="nav-link"><i class="fas fa-book-open"></i><span>作业</span></a></li>
+      <li class="nav-item"><a href="up.html" class="nav-link"><i class="fas fa-cloud-upload-alt"></i><span>上传</span></a></li>
+      <li class="nav-item"><a href="down.html" class="nav-link"><i class="fas fa-cloud-download-alt"></i><span>下载</span></a></li>
+      <li class="nav-item login"><a href="login.html" class="nav-link"><i class="fas fa-right-to-bracket"></i><span>登录</span></a></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <div class="page-header">
+      <h1><i class="fas fa-comments"></i> 班级论坛</h1>
+      <p>畅所欲言，交流讨论，分享你的想法。</p>
+    </div>
+
+    <!-- 发帖区 -->
+    <div class="post-box">
+      <div class="post-box-header">
+        <i class="fas fa-pen"></i> 发表新帖
+      </div>
+      <textarea id="postContent" placeholder="说点什么吧…" maxlength="500"></textarea>
+      <div class="post-box-footer">
+        <span class="post-count"><span id="charCount">0</span>/500</span>
+        <button class="btn-post" id="postBtn"><i class="fas fa-paper-plane"></i> 发布</button>
+      </div>
+    </div>
+
+    <!-- 帖子列表 -->
+    <div class="comment-list" id="commentList">
+      <!-- 由 JS 渲染 -->
+    </div>
+  </main>
+
+  <script src="../js/taskbar.js"></script>
+  <script src="../js/comment.js"></script>
+</body>
+</html>

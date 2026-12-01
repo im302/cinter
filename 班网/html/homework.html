@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作业 · 班级网站</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../css/taskbar.css">
+  <link rel="stylesheet" href="../css/homework.css">
+</head>
+<body>
+  <header class="taskbar">
+    <a href="index.html" class="taskbar-brand"><i class="fas fa-graduation-cap"></i><span>班级·任务栏</span></a>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>主页</span></a></li>
+      <li class="nav-item"><a href="news.html" class="nav-link"><i class="fas fa-newspaper"></i><span>八卦</span></a></li>
+      <li class="nav-item"><a href="score.html" class="nav-link"><i class="fas fa-chart-simple"></i><span>分数</span></a></li>
+      <li class="nav-item"><a href="comment.html" class="nav-link"><i class="fas fa-comments"></i><span>论坛</span></a></li>
+      <li class="nav-item"><a href="homework.html" class="nav-link"><i class="fas fa-book-open"></i><span>作业</span></a></li>
+      <li class="nav-item"><a href="up.html" class="nav-link"><i class="fas fa-cloud-upload-alt"></i><span>上传</span></a></li>
+      <li class="nav-item"><a href="down.html" class="nav-link"><i class="fas fa-cloud-download-alt"></i><span>下载</span></a></li>
+      <li class="nav-item login"><a href="login.html" class="nav-link"><i class="fas fa-right-to-bracket"></i><span>登录</span></a></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <div class="page-header">
+      <h1><i class="fas fa-book-open"></i> 作业安排</h1>
+      <p>查看近期作业，按时完成不遗漏。</p>
+    </div>
+
+    <div class="hw-filter">
+      <button class="hw-filter-btn active" data-filter="all">全部</button>
+      <button class="hw-filter-btn" data-filter="pending">未完成</button>
+      <button class="hw-filter-btn" data-filter="done">已完成</button>
+    </div>
+
+    <div class="hw-list" id="hwList"></div>
+  </main>
+
+  <script src="../js/taskbar.js"></script>
+  <script src="../js/homework.js"></script>
+</body>
+</html>

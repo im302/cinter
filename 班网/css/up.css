@@ -1,0 +1,95 @@
+/* ========== up.css ========== */
+.page-main {
+  flex: 1; padding: 2rem 1.5rem;
+  max-width: 820px; width: 100%; margin: 0 auto;
+}
+.page-header { margin-bottom: 1.6rem; }
+.page-header h1 {
+  font-size: 1.8rem; color: #1e3e5c;
+  display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem;
+}
+.page-header h1 i { color: #2f7fb5; }
+.page-header p { color: #6a8aa8; font-size: 0.95rem; }
+
+/* 上传区 */
+.upload-zone {
+  background: #fff; border: 2px dashed #b9cfe3; border-radius: 20px;
+  padding: 2.5rem 1.5rem; text-align: center;
+  transition: all 0.22s ease; cursor: pointer;
+  margin-bottom: 2rem;
+}
+.upload-zone:hover, .upload-zone.dragover {
+  border-color: #2f7fb5; background: #f5faff;
+  box-shadow: 0 8px 24px rgba(47, 127, 181, 0.1);
+}
+.upload-icon {
+  font-size: 3rem; color: #2f7fb5; margin-bottom: 0.8rem;
+  display: block; transition: transform 0.22s ease;
+}
+.upload-zone:hover .upload-icon { transform: translateY(-4px); }
+.upload-title { font-size: 1.05rem; color: #1e3e5c; font-weight: 600; margin-bottom: 0.4rem; }
+.upload-hint { font-size: 0.82rem; color: #8aa3ba; margin-bottom: 1.2rem; line-height: 1.5; }
+.btn-upload {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.6rem 1.4rem; border-radius: 40px; border: none;
+  background: #2f7fb5; color: #fff; font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+}
+.btn-upload:hover { background: #256a99; transform: translateY(-1px); }
+
+/* 列表头 */
+.upload-list-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.upload-list-header h3 {
+  font-size: 1.05rem; color: #1e3e5c;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.upload-list-header h3 i { color: #2f7fb5; }
+.btn-clear {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.9rem; border-radius: 40px;
+  border: 1px solid #f0c4c4; background: #fdf0f0; color: #c0503a;
+  font-size: 0.82rem; cursor: pointer; transition: all 0.18s ease;
+}
+.btn-clear:hover { background: #fce0e0; }
+
+/* 文件列表 */
+.upload-list { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.file-item {
+  display: flex; align-items: center; gap: 0.9rem;
+  background: #fff; border-radius: 14px; padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(200, 215, 230, 0.5);
+  box-shadow: 0 2px 8px rgba(30, 62, 92, 0.04);
+  animation: fileFade 0.3s ease both;
+}
+@keyframes fileFade {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.file-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: #eaf2fa; color: #2f7fb5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.file-info { flex: 1; min-width: 0; }
+.file-name {
+  font-size: 0.9rem; color: #1e3e5c; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.file-size { font-size: 0.78rem; color: #8aa3ba; }
+.file-remove {
+  background: none; border: none; cursor: pointer;
+  color: #c0503a; font-size: 0.95rem; padding: 0.4rem;
+  border-radius: 8px; transition: background 0.15s;
+}
+.file-remove:hover { background: #fdf0f0; }
+
+@media (max-width: 520px) {
+  .page-main { padding: 1.3rem 1rem; }
+  .page-header h1 { font-size: 1.4rem; }
+  .upload-zone { padding: 1.8rem 1rem; }
+}

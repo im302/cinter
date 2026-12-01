@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>班级主页 · 班级网站</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../css/taskbar.css">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+  <!-- ========== 任务栏 ========== -->
+  <header class="taskbar">
+    <a href="index.html" class="taskbar-brand">
+      <i class="fas fa-graduation-cap"></i>
+      <span>班级·任务栏</span>
+    </a>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>主页</span></a></li>
+      <li class="nav-item"><a href="news.html" class="nav-link"><i class="fas fa-newspaper"></i><span>八卦</span></a></li>
+      <li class="nav-item"><a href="score.html" class="nav-link"><i class="fas fa-chart-simple"></i><span>分数</span></a></li>
+      <li class="nav-item"><a href="comment.html" class="nav-link"><i class="fas fa-comments"></i><span>论坛</span></a></li>
+      <li class="nav-item"><a href="homework.html" class="nav-link"><i class="fas fa-book-open"></i><span>作业</span></a></li>
+      <li class="nav-item"><a href="up.html" class="nav-link"><i class="fas fa-cloud-upload-alt"></i><span>上传</span></a></li>
+      <li class="nav-item"><a href="down.html" class="nav-link"><i class="fas fa-cloud-download-alt"></i><span>下载</span></a></li>
+      <li class="nav-item login"><a href="login.html" class="nav-link"><i class="fas fa-right-to-bracket"></i><span>登录</span></a></li>
+    </ul>
+  </header>
+
+  <!-- ========== 主页主体 ========== -->
+  <main class="home-main">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title"><i class="fas fa-graduation-cap"></i> 欢迎来到我们的班级</h1>
+        <p class="hero-subtitle" id="heroSubtitle">团结 · 进取 · 温暖 · 有爱</p>
+        <div class="hero-user" id="heroUser"></div>
+      </div>
+      <div class="hero-deco">
+        <i class="fas fa-book"></i><i class="fas fa-pencil-alt"></i>
+        <i class="fas fa-lightbulb"></i><i class="fas fa-star"></i>
+      </div>
+    </section>
+
+    <section class="modules">
+      <h2 class="section-title"><i class="fas fa-th-large"></i> 功能入口</h2>
+      <div class="module-grid">
+        <a href="news.html" class="module-card" style="--card-accent:#e07a5f;">
+          <div class="module-icon"><i class="fas fa-newspaper"></i></div>
+          <h3 class="module-title">八卦</h3>
+          <p class="module-desc">班级趣事、热点新闻，第一时间掌握</p>
+          <span class="module-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="score.html" class="module-card" style="--card-accent:#3d8b7d;">
+          <div class="module-icon"><i class="fas fa-chart-simple"></i></div>
+          <h3 class="module-title">分数</h3>
+          <p class="module-desc">考试成绩、平时表现，一目了然</p>
+          <span class="module-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="comment.html" class="module-card" style="--card-accent:#5c6bc0;">
+          <div class="module-icon"><i class="fas fa-comments"></i></div>
+          <h3 class="module-title">论坛</h3>
+          <p class="module-desc">畅所欲言，交流讨论，分享观点</p>
+          <span class="module-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="homework.html" class="module-card" style="--card-accent:#d9a441;">
+          <div class="module-icon"><i class="fas fa-book-open"></i></div>
+          <h3 class="module-title">作业</h3>
+          <p class="module-desc">查看作业安排，按时完成不遗漏</p>
+          <span class="module-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="up.html" class="module-card" style="--card-accent:#2f7fb5;">
+          <div class="module-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+          <h3 class="module-title">上传</h3>
+          <p class="module-desc">上传作业、资料，便捷分享</p>
+          <span class="module-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="down.html" class="module-card" style="--card-accent:#6b8e6b;">
+          <div class="module-icon"><i class="fas fa-cloud-download-alt"></i></div>
+          <h3 class="module-title">下载</h3>
+          <p class="module-desc">下载学习资料、课件，随时复习</p>
+          <span class="module-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="notice">
+      <div class="notice-card">
+        <div class="notice-icon"><i class="fas fa-bullhorn"></i></div>
+        <div class="notice-body">
+          <h3>班级公告</h3>
+          <p id="noticeText">暂无公告，敬请期待～</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <p>© 班级网站 · 用心记录每一天</p>
+    <p class="footer-sub">Made with <i class="fas fa-heart"></i> by 班委</p>
+  </footer>
+
+  <script src="../js/taskbar.js"></script>
+  <script src="../js/index.js"></script>
+</body>
+</html>

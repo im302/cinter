@@ -1,0 +1,225 @@
+/* ========== login.css · 登录页样式 ========== */
+
+/* 主区域：垂直居中 + 柔和渐变背景 */
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  background: linear-gradient(135deg, #eaf2fa 0%, #f7f9fc 60%, #e9f0f9 100%);
+}
+
+/* 卡片 */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(30, 62, 92, 0.12), 0 6px 18px rgba(30, 62, 92, 0.06);
+  padding: 2.4rem 2.2rem 2rem;
+  border: 1px solid rgba(200, 215, 230, 0.5);
+  animation: fadeSlideUp 0.4s ease both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 头部 */
+.auth-header {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.auth-header > i {
+  font-size: 2.4rem;
+  background: linear-gradient(135deg, #3e7bb6, #1e3e5c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.6rem;
+}
+
+.auth-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e3e5c;
+  letter-spacing: -0.4px;
+  margin-bottom: 0.35rem;
+}
+
+.auth-header p {
+  font-size: 0.9rem;
+  color: #6a8aa8;
+}
+
+/* 提示信息 */
+.auth-message {
+  display: none;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  margin-bottom: 1.1rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.auth-message.show { display: block; }
+.auth-message.error   { background: #fdecec; color: #b02a2a; border-color: #f5c2c2; }
+.auth-message.success { background: #e8f6ec; color: #1e7a3e; border-color: #b9e4c8; }
+.auth-message.info    { background: #e9f0f9; color: #2c4a6e; border-color: #cbdae9; }
+
+/* 表单 */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.auth-form.hidden { display: none; }
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2c4a6e;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.input-group label i {
+  color: #4f7aa6;
+  font-size: 0.85rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #d4e0ec;
+  background: #fbfdff;
+  font-size: 0.95rem;
+  color: #1e3e5c;
+  transition: all 0.18s ease;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #3e7bb6;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(62, 123, 182, 0.12);
+}
+
+.input-group input::placeholder {
+  color: #9bb2c9;
+}
+
+/* 密码框带显示切换 */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 2.8rem;
+}
+
+.toggle-pwd {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #7d9ab5;
+  font-size: 0.95rem;
+  padding: 0.4rem;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.toggle-pwd:hover {
+  color: #1d4f7a;
+  background: #eef4fa;
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.18s ease;
+  margin-top: 0.3rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3e7bb6, #1e3e5c);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(30, 62, 92, 0.22);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(30, 62, 92, 0.28);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 切换链接 */
+.auth-switch {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #6a8aa8;
+}
+
+.auth-switch a {
+  color: #1e5f9e;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.25rem;
+  transition: color 0.15s;
+}
+
+.auth-switch a:hover {
+  color: #0f2a40;
+  text-decoration: underline;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 1.8rem 1.4rem 1.6rem;
+    border-radius: 20px;
+  }
+
+  .auth-header h1 { font-size: 1.4rem; }
+  .auth-header > i { font-size: 2rem; }
+}
