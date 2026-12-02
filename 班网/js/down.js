@@ -1,132 +1,141 @@
-/* ========== down.js · 从 files.json 自动加载文件列表 ========== */
-(function () {
-  'use strict';
+/* ========== down.js · Supabase 文件列表 & 下载 ========== */
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-  /* ---------- 配置 ---------- */
-  var FILES_JSON = '../other/files/files.json';   // 清单路径
-  var FILE_BASE  = '../other/files/';              // 文件访问前缀
+const supabaseUrl = '你的_SUPABASE_PROJECT_URL'
+const supabaseKey = '你的_SUPABASE_PUBLISHABLE_KEY'
+const supabase = createClient(supabaseUrl, supabaseKey)
 
-  /* ---------- 状态 ---------- */
-  var allFiles = [];
+const BUCKET = 'class-files'
 
-  /* ---------- 工具 ---------- */
-  function formatSize(bytes) {
-    if (!bytes && bytes !== 0) return '未知大小';
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+/* ---------- DOM ---------- */
+const listEl = document.getElementById('downList')
+const searchInput = document.getElementById('searchInput')
+
+/* ---------- 状态 ---------- */
+let allFiles = []   // [{ id, name, size, storage_path, created_at, url }]
+
+/* ---------- 工具 ---------- */
+function formatSize(bytes) {
+  if (bytes == null) return '未知大小'
+  if (bytes < 1024) return bytes + ' B'
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
+}
+
+function formatDate(iso) {
+  if (!iso) return ''
+  try {
+    const d = new Date(iso)
+    const p = n => n < 10 ? '0' + n : n
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
+  } catch (e) { return '' }
+}
+
+function getIconByName(name) {
+  const ext = (name.split('.').pop() || '').toLowerCase()
+  if (['jpg','jpeg','png','gif','webp','svg'].includes(ext)) return 'fa-file-image'
+  if (['mp4','avi','mov','mkv'].includes(ext)) return 'fa-file-video'
+  if (['mp3','wav','flac'].includes(ext)) return 'fa-file-audio'
+  if (['zip','rar','7z','tar','gz'].includes(ext)) return 'fa-file-archive'
+  if (ext === 'pdf') return 'fa-file-pdf'
+  if (['doc','docx'].includes(ext)) return 'fa-file-word'
+  if (['xls','xlsx'].includes(ext)) return 'fa-file-excel'
+  if (['ppt','pptx'].includes(ext)) return 'fa-file-powerpoint'
+  return 'fa-file'
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+/* ---------- 渲染 ---------- */
+function render(filterText) {
+  if (!listEl) return
+
+  const text = (filterText || '').trim().toLowerCase()
+  const filtered = allFiles.filter(f =>
+    !text || f.name.toLowerCase().includes(text)
+  )
+
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="down-empty">' +
+      '<i class="fas fa-search"></i>' +
+      '<p>' + (text ? '没有找到匹配的资料～' : '暂无可用文件～') + '</p>' +
+      '</div>'
+    return
   }
 
-  function getIconByName(name) {
-    var ext = (name.split('.').pop() || '').toLowerCase();
-    if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].indexOf(ext) >= 0) return 'fa-file-image';
-    if (['mp4', 'avi', 'mov', 'mkv'].indexOf(ext) >= 0) return 'fa-file-video';
-    if (['mp3', 'wav', 'flac'].indexOf(ext) >= 0) return 'fa-file-audio';
-    if (['zip', 'rar', '7z', 'tar', 'gz'].indexOf(ext) >= 0) return 'fa-file-archive';
-    if (['pdf'].indexOf(ext) >= 0) return 'fa-file-pdf';
-    if (['doc', 'docx'].indexOf(ext) >= 0) return 'fa-file-word';
-    if (['xls', 'xlsx'].indexOf(ext) >= 0) return 'fa-file-excel';
-    if (['ppt', 'pptx'].indexOf(ext) >= 0) return 'fa-file-powerpoint';
-    return 'fa-file';
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  // 生成文件下载 URL（兼容中文文件名）
-  function buildFileUrl(name) {
-    return FILE_BASE + encodeURIComponent(name);
-  }
-
-  /* ---------- 渲染 ---------- */
-  function render(filterText) {
-    var list = document.getElementById('downList');
-    if (!list) return;
-
-    var text = (filterText || '').trim().toLowerCase();
-    var filtered = allFiles.filter(function (f) {
-      return !text || f.name.toLowerCase().indexOf(text) >= 0;
-    });
-
-    if (!filtered.length) {
-      list.innerHTML = '<div class="down-empty">' +
-        '<i class="fas fa-search"></i>' +
-        '<p>' + (text ? '没有找到匹配的资料～' : '暂无可用文件～') + '</p>' +
-        '</div>';
-      return;
-    }
-
-    var html = '';
-    filtered.forEach(function (f) {
-      var url = f.url || buildFileUrl(f.name);
-      html += '<div class="down-item">' +
-        '<div class="down-icon"><i class="fas ' + getIconByName(f.name) + '"></i></div>' +
-        '<div class="down-info">' +
-          '<div class="down-name">' + escapeHtml(f.name) + '</div>' +
-          '<div class="down-meta">' +
-            '<span><i class="fas fa-hdd"></i> ' + formatSize(f.size) + '</span>' +
-            (f.mtime ? '<span><i class="fas fa-calendar"></i> ' + escapeHtml(f.mtime) + '</span>' : '') +
-          '</div>' +
+  let html = ''
+  filtered.forEach(f => {
+    html += '<div class="down-item">' +
+      '<div class="down-icon"><i class="fas ' + getIconByName(f.name) + '"></i></div>' +
+      '<div class="down-info">' +
+        '<div class="down-name">' + escapeHtml(f.name) + '</div>' +
+        '<div class="down-meta">' +
+          '<span><i class="fas fa-hdd"></i> ' + formatSize(f.size) + '</span>' +
+          (f.created_at ? '<span><i class="fas fa-calendar"></i> ' + formatDate(f.created_at) + '</span>' : '') +
         '</div>' +
-        '<a class="btn-down" href="' + escapeHtml(url) + '" download>' +
-          '<i class="fas fa-download"></i> 下载' +
-        '</a>' +
-      '</div>';
-    });
-    list.innerHTML = html;
+      '</div>' +
+      '<a class="btn-down" href="' + escapeHtml(f.url) + '" target="_blank" rel="noopener" download>' +
+        '<i class="fas fa-download"></i> 下载' +
+      '</a>' +
+    '</div>'
+  })
+  listEl.innerHTML = html
+}
+
+/* ---------- 加载列表 ---------- */
+async function loadFiles() {
+  if (listEl) {
+    listEl.innerHTML = '<div class="down-empty">' +
+      '<i class="fas fa-spinner fa-spin"></i>' +
+      '<p>正在加载文件列表…</p></div>'
   }
 
-  /* ---------- 加载清单 ---------- */
-  async function loadFiles() {
-    var list = document.getElementById('downList');
-    if (list) {
-      list.innerHTML = '<div class="down-empty">' +
-        '<i class="fas fa-spinner fa-spin"></i>' +
-        '<p>正在加载文件列表…</p></div>';
+  try {
+    // 1) 从 files 表读元数据
+    const { data, error } = await supabase
+      .from('files')
+      .select('id, name, size, storage_path, created_at')
+      .order('created_at', { ascending: false })
+
+    if (error) throw error
+
+    // 2) 为每个文件生成公开下载 URL
+    allFiles = (data || []).map(f => {
+      const { data: urlData } = supabase.storage
+        .from(BUCKET)
+        .getPublicUrl(f.storage_path)
+      return { ...f, url: urlData.publicUrl }
+    })
+
+    render('')
+
+  } catch (err) {
+    console.error('加载文件列表失败：', err)
+    if (listEl) {
+      listEl.innerHTML = '<div class="down-empty">' +
+        '<i class="fas fa-triangle-exclamation"></i>' +
+        '<p>文件列表加载失败</p>' +
+        '<p style="font-size:0.8rem;opacity:0.7;margin-top:0.4rem;">' +
+          escapeHtml(err.message || '未知错误') + '</p></div>'
     }
-
-    try {
-      var res = await fetch(FILES_JSON, { cache: 'no-cache' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-
-      // 兼容两种结构：{ files: [...] } 或直接 [...]
-      allFiles = Array.isArray(data) ? data : (data.files || []);
-
-      render('');
-    } catch (e) {
-      console.error('加载 files.json 失败：', e);
-      if (list) {
-        list.innerHTML = '<div class="down-empty">' +
-          '<i class="fas fa-triangle-exclamation"></i>' +
-          '<p>文件列表加载失败</p>' +
-          '<p style="font-size:0.8rem;opacity:0.7;margin-top:0.4rem;">' +
-            escapeHtml(e.message) + '（请确认 other/files/files.json 存在）' +
-          '</p></div>';
-      }
-    }
   }
+}
 
-  /* ---------- 初始化 ---------- */
-  function init() {
-    var searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-      searchInput.addEventListener('input', function () {
-        render(searchInput.value);
-      });
-    }
-    loadFiles();
+/* ---------- 初始化 ---------- */
+function init() {
+  if (searchInput) {
+    searchInput.addEventListener('input', () => render(searchInput.value))
   }
+  loadFiles()
+}
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init)
+} else {
+  init()
+}
