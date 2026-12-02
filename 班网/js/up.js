@@ -1,11 +1,11 @@
-/* ========== up.js · Supabase Storage 上传版（修复拖拽） ========== */
+/* ========== up.js · Supabase Storage 上传版 ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const supabaseUrl = '你的_SUPABASE_PROJECT_URL'
-const supabaseKey = '你的_SUPABASE_PUBLISHABLE_KEY'
+const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
+const supabaseKey = 'sb_publishable_Zj-tKtnZ7mOkvXS8He156A_QbB1Csuf'
 const supabase = createClient(supabaseUrl, supabaseKey)
 
-const BUCKET = 'class-files'   // Storage Bucket 名称
+const BUCKET = 'class-files'
 
 /* ---------- DOM ---------- */
 const fileInput = document.getElementById('fileInput')
@@ -15,7 +15,7 @@ const uploadList = document.getElementById('uploadList')
 const clearBtn = document.getElementById('clearBtn')
 
 /* ---------- 状态 ---------- */
-let files = []   // { id, name, size, status, storagePath }
+let files = []
 
 /* ---------- 工具 ---------- */
 function formatSize(bytes) {
@@ -44,7 +44,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;')
 }
 
-/* 生成安全存储路径：时间戳 + 随机串 + 原文件名（去掉特殊字符） */
 function makeStoragePath(file) {
   const safeName = file.name.replace(/[^\w.\-\u4e00-\u9fa5]/g, '_')
   const rand = Math.random().toString(36).slice(2, 8)
@@ -102,13 +101,11 @@ async function uploadOne(item, file) {
   render()
 
   try {
-    // 1) 检查登录
     const { data: { session } } = await supabase.auth.getSession()
     if (!session) {
       throw new Error('请先登录再上传')
     }
 
-    // 2) 上传到 Storage
     const storagePath = makeStoragePath(file)
     const { error: upErr } = await supabase.storage
       .from(BUCKET)
@@ -120,7 +117,6 @@ async function uploadOne(item, file) {
 
     if (upErr) throw upErr
 
-    // 3) 写入 files 表元数据
     const { error: dbErr } = await supabase.from('files').insert({
       name: file.name,
       size: file.size,
@@ -129,7 +125,6 @@ async function uploadOne(item, file) {
     })
 
     if (dbErr) {
-      // 元数据写入失败，回滚删掉 Storage 里的文件
       await supabase.storage.from(BUCKET).remove([storagePath])
       throw dbErr
     }
@@ -148,7 +143,7 @@ async function uploadOne(item, file) {
 
 /* ---------- 添加文件并上传 ---------- */
 async function addFiles(fileList) {
-  const MAX_SIZE = 50 * 1024 * 1024   // Supabase 免费版单文件上限 50MB
+  const MAX_SIZE = 50 * 1024 * 1024
 
   for (let i = 0; i < fileList.length; i++) {
     const f = fileList[i]
@@ -169,15 +164,13 @@ async function addFiles(fileList) {
     files.unshift(item)
     render()
 
-    // 依次上传（避免并发过多）
     await uploadOne(item, f)
   }
 }
 
 /* ---------- 初始化 ---------- */
 function init() {
-  /* ---------- 全局阻止浏览器默认拖放行为 ---------- */
-  // 防止文件拖到页面任意位置时浏览器打开 file:///
+  // 全局阻止浏览器默认拖放（防止打开 file:///）
   ;['dragover', 'drop'].forEach(evt => {
     document.addEventListener(evt, e => e.preventDefault())
   })
@@ -192,25 +185,22 @@ function init() {
   if (uploadZone) {
     uploadZone.addEventListener('click', () => fileInput.click())
 
-    /* 拖入：阻止默认行为 + 高亮 */
     ;['dragover', 'dragenter'].forEach(evt => {
       uploadZone.addEventListener(evt, e => {
-        e.preventDefault()       // 关键：允许 drop 触发
+        e.preventDefault()
         e.stopPropagation()
         uploadZone.classList.add('dragover')
       })
     })
 
-    /* 拖离 / 放下：阻止默认行为 + 取消高亮 */
     ;['dragleave', 'drop'].forEach(evt => {
       uploadZone.addEventListener(evt, e => {
-        e.preventDefault()       // 关键：阻止浏览器打开文件
+        e.preventDefault()
         e.stopPropagation()
         uploadZone.classList.remove('dragover')
       })
     })
 
-    /* 放下文件：读取并上传 */
     uploadZone.addEventListener('drop', e => {
       if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
         addFiles(e.dataTransfer.files)
