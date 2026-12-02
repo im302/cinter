@@ -96,21 +96,31 @@ async function loadFiles() {
   }
 
   try {
-    // 1) 从 files 表读元数据
-    const { data, error } = await supabase
-      .from('files')
-      .select('id, name, size, storage_path, created_at')
-      .order('created_at', { ascending: false })
+    // 直接列出 Storage 里的文件，不查 files 表
+    const { data, error } = await supabase.storage
+      .from(BUCKET)
+      .list('', {
+        limit: 1000,
+        sortBy: { column: 'name', order: 'desc' }
+      })
 
     if (error) throw error
 
-    // 2) 为每个文件生成公开下载 URL
-    allFiles = (data || []).map(f => {
-      const { data: urlData } = supabase.storage
-        .from(BUCKET)
-        .getPublicUrl(f.storage_path)
-      return { ...f, url: urlData.publicUrl }
-    })
+    allFiles = (data || [])
+      .filter(f => f.name && f.id)   // 过滤掉文件夹占位
+      .map(f => {
+        const { data: urlData } = supabase.storage
+          .from(BUCKET)
+          .getPublicUrl(f.name)
+        return {
+          id: f.id,
+          name: f.name,
+          size: f.metadata?.size || null,
+          created_at: f.created_at || null,
+          storage_path: f.name,
+          url: urlData.publicUrl
+        }
+      })
 
     render('')
 
