@@ -54,9 +54,9 @@ function switchToLogin() {
   loginForm.classList.remove('hidden')
   registerForm.classList.add('hidden')
   authTitle.textContent = '欢迎回来'
-  authSubtitle.textContent = '登录班级网站，继续你的学习之旅'
-  switchText.textContent = '还没有账号？'
-  switchLink.textContent = '立即注册'
+  authSubtitle.textContent = '输入昵称和密码，进入班级空间'
+  switchText.textContent = '第一次来？'
+  switchLink.textContent = '创建账号'
   hideMessage()
 }
 
@@ -65,9 +65,9 @@ function switchToRegister() {
   registerForm.classList.remove('hidden')
   loginForm.classList.add('hidden')
   authTitle.textContent = '创建账号'
-  authSubtitle.textContent = '注册一个新的班级账号，开始使用'
-  switchText.textContent = '已有账号？'
-  switchLink.textContent = '返回登录'
+  authSubtitle.textContent = '取一个昵称，设置密码，马上加入'
+  switchText.textContent = '已经有账号了？'
+  switchLink.textContent = '去登录'
   hideMessage()
 }
 
