@@ -1,12 +1,12 @@
-/* ========== login.js · Supabase Auth · 昵称版 ========== */
+/* ========== login.js · Supabase Auth · 昵称版（修正假邮箱域名） ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
-const supabaseKey = 'sb_publishable_Zj-tKtnZ7mOkvXS8He156A_QbB1Csuf'
+const supabaseUrl = '你的_SUPABASE_PROJECT_URL'
+const supabaseKey = '你的_SUPABASE_PUBLISHABLE_KEY'
 const supabase = createClient(supabaseUrl, supabaseKey)
 
-/* 假邮箱后缀（学生不感知） */
-const FAKE_EMAIL_DOMAIN = '@class.local'
+/* 假邮箱后缀：不能用 .local / .test 等保留域名，否则 Supabase 报 invalid format */
+const FAKE_EMAIL_DOMAIN = '@class.com'
 
 /* ---------- DOM ---------- */
 const authTitle     = document.getElementById('authTitle')
@@ -41,7 +41,7 @@ function setLoading(form, loading) {
   }
 }
 
-/* 昵称 → 假邮箱 */
+/* 昵称 → 假邮箱（小写 + 合规域名） */
 function nicknameToEmail(nickname) {
   return nickname.toLowerCase().trim() + FAKE_EMAIL_DOMAIN
 }
@@ -179,6 +179,9 @@ registerForm.addEventListener('submit', async (e) => {
       if (error.message.includes('already registered') ||
           error.message.includes('already been registered')) {
         showMessage('该昵称已被使用，请换一个', 'error')
+      } else if (error.message.includes('invalid format') ||
+                 error.message.includes('validate email')) {
+        showMessage('系统邮箱格式异常，请联系管理员检查域名配置', 'error')
       } else {
         showMessage(error.message, 'error')
       }
