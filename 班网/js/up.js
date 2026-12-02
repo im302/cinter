@@ -1,8 +1,8 @@
-/* ========== up.js · Supabase Storage 上传版 ========== */
+/* ========== up.js · Supabase Storage 上传版（修复拖拽） ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
-const supabaseKey = 'sb_publishable_Zj-tKtnZ7mOkvXS8He156A_QbB1Csuf'
+const supabaseUrl = '你的_SUPABASE_PROJECT_URL'
+const supabaseKey = '你的_SUPABASE_PUBLISHABLE_KEY'
 const supabase = createClient(supabaseUrl, supabaseKey)
 
 const BUCKET = 'class-files'   // Storage Bucket 名称
@@ -70,7 +70,8 @@ function render() {
     } else if (f.status === 'done') {
       statusHtml = '<span style="color:#3d8b7d;font-size:0.78rem;"><i class="fas fa-check"></i> 已上传</span>'
     } else if (f.status === 'error') {
-      statusHtml = '<span style="color:#c0503a;font-size:0.78rem;"><i class="fas fa-triangle-exclamation"></i> 失败</span>'
+      statusHtml = '<span style="color:#c0503a;font-size:0.78rem;"><i class="fas fa-triangle-exclamation"></i> ' +
+        escapeHtml(f.errorMsg || '失败') + '</span>'
     }
 
     html += '<div class="file-item" data-id="' + f.id + '">' +
@@ -162,7 +163,8 @@ async function addFiles(fileList) {
       name: f.name,
       size: f.size,
       status: 'pending',
-      storagePath: ''
+      storagePath: '',
+      errorMsg: ''
     }
     files.unshift(item)
     render()
@@ -174,6 +176,12 @@ async function addFiles(fileList) {
 
 /* ---------- 初始化 ---------- */
 function init() {
+  /* ---------- 全局阻止浏览器默认拖放行为 ---------- */
+  // 防止文件拖到页面任意位置时浏览器打开 file:///
+  ;['dragover', 'drop'].forEach(evt => {
+    document.addEventListener(evt, e => e.preventDefault())
+  })
+
   if (browseBtn) {
     browseBtn.addEventListener('click', e => {
       e.stopPropagation()
@@ -184,22 +192,27 @@ function init() {
   if (uploadZone) {
     uploadZone.addEventListener('click', () => fileInput.click())
 
-    ;['dragover','dragenter'].forEach(evt => {
+    /* 拖入：阻止默认行为 + 高亮 */
+    ;['dragover', 'dragenter'].forEach(evt => {
       uploadZone.addEventListener(evt, e => {
-        e.preventDefault()
+        e.preventDefault()       // 关键：允许 drop 触发
+        e.stopPropagation()
         uploadZone.classList.add('dragover')
       })
     })
 
-    ;['dragleave','drop'].forEach(evt => {
+    /* 拖离 / 放下：阻止默认行为 + 取消高亮 */
+    ;['dragleave', 'drop'].forEach(evt => {
       uploadZone.addEventListener(evt, e => {
-        e.preventDefault()
+        e.preventDefault()       // 关键：阻止浏览器打开文件
+        e.stopPropagation()
         uploadZone.classList.remove('dragover')
       })
     })
 
+    /* 放下文件：读取并上传 */
     uploadZone.addEventListener('drop', e => {
-      if (e.dataTransfer && e.dataTransfer.files) {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
         addFiles(e.dataTransfer.files)
       }
     })
@@ -207,7 +220,7 @@ function init() {
 
   if (fileInput) {
     fileInput.addEventListener('change', () => {
-      if (fileInput.files) addFiles(fileInput.files)
+      if (fileInput.files && fileInput.files.length) addFiles(fileInput.files)
       fileInput.value = ''
     })
   }
