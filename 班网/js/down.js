@@ -1,4 +1,4 @@
-/* ========== down.js · Supabase 文件列表 & 下载 ========== */
+/* ========== down.js · 直接列出 Storage 文件 ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
 const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
@@ -12,7 +12,7 @@ const listEl = document.getElementById('downList')
 const searchInput = document.getElementById('searchInput')
 
 /* ---------- 状态 ---------- */
-let allFiles = []   // [{ id, name, size, storage_path, created_at, url }]
+let allFiles = []
 
 /* ---------- 工具 ---------- */
 function formatSize(bytes) {
@@ -87,7 +87,7 @@ function render(filterText) {
   listEl.innerHTML = html
 }
 
-/* ---------- 加载列表 ---------- */
+/* ---------- 加载列表：直接列 Storage ---------- */
 async function loadFiles() {
   if (listEl) {
     listEl.innerHTML = '<div class="down-empty">' +
@@ -96,7 +96,6 @@ async function loadFiles() {
   }
 
   try {
-    // 直接列出 Storage 里的文件，不查 files 表
     const { data, error } = await supabase.storage
       .from(BUCKET)
       .list('', {
