@@ -1,11 +1,11 @@
-/* ========== login.js · Supabase Auth · 昵称版（修正假邮箱域名） ========== */
+/* ========== login.js · Supabase Auth · 昵称版 ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const supabaseUrl = '你的_SUPABASE_PROJECT_URL'
-const supabaseKey = '你的_SUPABASE_PUBLISHABLE_KEY'
+const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
+const supabaseKey = 'sb_publishable_Zj-tKtnZ7mOkvXS8He156A_QbB1Csuf'
 const supabase = createClient(supabaseUrl, supabaseKey)
 
-/* 假邮箱后缀：不能用 .local / .test 等保留域名，否则 Supabase 报 invalid format */
+/* 假邮箱后缀：用合规顶级域名，不能是 .local/.test */
 const FAKE_EMAIL_DOMAIN = '@class.com'
 
 /* ---------- DOM ---------- */
@@ -41,7 +41,6 @@ function setLoading(form, loading) {
   }
 }
 
-/* 昵称 → 假邮箱（小写 + 合规域名） */
 function nicknameToEmail(nickname) {
   return nickname.toLowerCase().trim() + FAKE_EMAIL_DOMAIN
 }
@@ -122,7 +121,6 @@ loginForm.addEventListener('submit', async (e) => {
       return
     }
 
-    // 保存昵称到 localStorage（供 index 等页面快速显示）
     const { data: profile } = await supabase
       .from('profiles')
       .select('nickname')
@@ -170,9 +168,7 @@ registerForm.addEventListener('submit', async (e) => {
     const { data, error } = await supabase.auth.signUp({
       email: nicknameToEmail(nickname),
       password: password,
-      options: {
-        data: { nickname: nickname }
-      }
+      options: { data: { nickname: nickname } }
     })
 
     if (error) {
@@ -188,7 +184,6 @@ registerForm.addEventListener('submit', async (e) => {
       return
     }
 
-    // 关闭邮箱验证后，注册即自动登录（有 session）
     if (data.session) {
       localStorage.setItem('class_site_current_user', nickname)
       showMessage('注册成功！正在跳转…', 'success')
@@ -196,7 +191,6 @@ registerForm.addEventListener('submit', async (e) => {
         window.location.href = 'index.html'
       }, 800)
     } else {
-      // 如果仍开了邮箱验证（不推荐），提示联系管理员
       showMessage('注册成功，但账号待激活，请联系管理员', 'info')
       setTimeout(() => {
         switchToLogin()
