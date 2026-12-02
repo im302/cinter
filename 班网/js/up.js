@@ -1,8 +1,8 @@
 /* ========== up.js · Supabase Storage 上传版 ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const supabaseUrl = '你的_SUPABASE_PROJECT_URL'
-const supabaseKey = '你的_SUPABASE_PUBLISHABLE_KEY'
+const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
+const supabaseKey = 'sb_publishable_Zj-tKtnZ7mOkvXS8He156A_QbB1Csuf'
 const supabase = createClient(supabaseUrl, supabaseKey)
 
 const BUCKET = 'class-files'   // Storage Bucket 名称
