@@ -10,7 +10,6 @@
 </head>
 <body>
 
-  <!-- ========== 任务栏 ========== -->
   <header class="taskbar">
     <a href="index.html" class="taskbar-brand">
       <i class="fas fa-graduation-cap"></i>
@@ -28,30 +27,27 @@
     </ul>
   </header>
 
-  <!-- ========== 登录/注册主区域 ========== -->
   <main class="auth-wrapper">
     <div class="auth-card" id="authCard">
 
-      <!-- 标题 -->
       <div class="auth-header">
         <i class="fas fa-graduation-cap"></i>
         <h1 id="authTitle">欢迎回来</h1>
         <p id="authSubtitle">登录班级网站，继续你的学习之旅</p>
       </div>
 
-      <!-- 提示信息 -->
       <div class="auth-message" id="authMessage"></div>
 
-      <!-- 登录表单 -->
+      <!-- 登录表单：昵称 + 密码 -->
       <form class="auth-form" id="loginForm" autocomplete="off">
         <div class="input-group">
           <label for="loginNickname"><i class="fas fa-user"></i> 昵称</label>
-          <input type="text" id="loginNickname" name="nickname" placeholder="请输入昵称" required>
+          <input type="text" id="loginNickname" placeholder="请输入你的昵称" required>
         </div>
         <div class="input-group">
           <label for="loginPassword"><i class="fas fa-lock"></i> 密码</label>
           <div class="password-wrapper">
-            <input type="password" id="loginPassword" name="password" placeholder="请输入密码" required>
+            <input type="password" id="loginPassword" placeholder="请输入密码" required>
             <button type="button" class="toggle-pwd" data-target="loginPassword" aria-label="显示密码">
               <i class="fas fa-eye"></i>
             </button>
@@ -62,16 +58,16 @@
         </button>
       </form>
 
-      <!-- 注册表单（默认隐藏） -->
+      <!-- 注册表单：昵称 + 密码 + 确认密码 -->
       <form class="auth-form hidden" id="registerForm" autocomplete="off">
         <div class="input-group">
-          <label for="regNickname"><i class="fas fa-user-plus"></i> 昵称</label>
-          <input type="text" id="regNickname" name="nickname" placeholder="请输入昵称（2-16位）" required>
+          <label for="regNickname"><i class="fas fa-user"></i> 昵称</label>
+          <input type="text" id="regNickname" placeholder="2-16位，将显示在论坛中" required>
         </div>
         <div class="input-group">
           <label for="regPassword"><i class="fas fa-lock"></i> 密码</label>
           <div class="password-wrapper">
-            <input type="password" id="regPassword" name="password" placeholder="请输入密码（6位以上）" required>
+            <input type="password" id="regPassword" placeholder="至少6位" required>
             <button type="button" class="toggle-pwd" data-target="regPassword" aria-label="显示密码">
               <i class="fas fa-eye"></i>
             </button>
@@ -80,7 +76,7 @@
         <div class="input-group">
           <label for="regConfirm"><i class="fas fa-check-double"></i> 确认密码</label>
           <div class="password-wrapper">
-            <input type="password" id="regConfirm" name="confirm" placeholder="请再次输入密码" required>
+            <input type="password" id="regConfirm" placeholder="再次输入密码" required>
             <button type="button" class="toggle-pwd" data-target="regConfirm" aria-label="显示密码">
               <i class="fas fa-eye"></i>
             </button>
@@ -91,7 +87,6 @@
         </button>
       </form>
 
-      <!-- 切换链接 -->
       <div class="auth-switch">
         <span id="switchText">还没有账号？</span>
         <a href="javascript:void(0)" id="switchLink">立即注册</a>
@@ -101,6 +96,6 @@
   </main>
 
   <script src="../js/taskbar.js"></script>
-  <script src="../js/login.js"></script>
+  <script type="module" src="../js/login.js"></script>
 </body>
 </html>
