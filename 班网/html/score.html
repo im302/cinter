@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>分数 · 班级网站</title>
+  <title>德育分 · 班级网站</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="../css/taskbar.css">
   <link rel="stylesheet" href="../css/score.css">
@@ -25,23 +25,43 @@
 
   <main class="page-main">
     <div class="page-header">
-      <h1><i class="fas fa-chart-simple"></i> 成绩查询</h1>
-      <p>查看各科考试成绩与排名趋势。</p>
+      <h1><i class="fas fa-award"></i> 德育分</h1>
+      <p>按学号 + 月份记录加减分，共 55 人。</p>
     </div>
 
-    <div class="score-tabs" id="scoreTabs">
-      <button class="score-tab active" data-tab="all">总览</button>
-      <button class="score-tab" data-tab="chinese">语文</button>
-      <button class="score-tab" data-tab="math">数学</button>
-      <button class="score-tab" data-tab="english">英语</button>
+    <!-- 搜索 -->
+    <div class="score-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="scoreSearchInput" placeholder="搜索学号…">
     </div>
 
-    <div class="score-board" id="scoreBoard">
-      <!-- 由 JS 渲染 -->
+    <!-- 表格 -->
+    <div class="score-table-wrap">
+      <table class="score-table" id="scoreTable">
+        <thead>
+          <tr>
+            <th class="th-no">学号</th>
+            <th>1月</th><th>2月</th><th>3月</th><th>4月</th>
+            <th>5月</th><th>6月</th><th>7月</th><th>8月</th>
+            <th>9月</th><th>10月</th><th>11月</th><th>12月</th>
+            <th class="th-total">总分</th>
+          </tr>
+        </thead>
+        <tbody id="scoreTbody">
+          <tr><td colspan="14" style="text-align:center;padding:2rem;color:#8aa3ba;">
+            <i class="fas fa-spinner fa-spin"></i> 正在加载…
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="score-note">
+      <i class="fas fa-circle-info"></i>
+      基础分 100 分，每月加减分累加即为总分。正数显示为绿色 +，负数显示为红色 -。
     </div>
   </main>
 
   <script src="../js/taskbar.js"></script>
-  <script src="../js/score.js"></script>
+  <script type="module" src="../js/score.js"></script>
 </body>
 </html>
