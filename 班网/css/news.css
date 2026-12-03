@@ -1,38 +1,36 @@
-/* ========== news.css ========== */
+/* ========== news.css · 静态八卦 ========== */
 .page-main {
-  flex: 1;
-  padding: 2rem 1.5rem;
-  max-width: 900px;
-  width: 100%;
-  margin: 0 auto;
+  flex: 1; padding: 2rem 1.5rem;
+  max-width: 900px; width: 100%; margin: 0 auto;
 }
-
-.page-header {
-  margin-bottom: 2rem;
-}
-
+.page-header { margin-bottom: 1.4rem; }
 .page-header h1 {
-  font-size: 1.8rem;
-  color: #1e3e5c;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.4rem;
+  font-size: 1.8rem; color: #1e3e5c;
+  display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem;
+}
+.page-header h1 i { color: #e07a5f; }
+.page-header p { color: #6a8aa8; font-size: 0.95rem; }
+
+/* 分类筛选 */
+.news-filter {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.news-filter-btn {
+  padding: 0.45rem 1.1rem; border-radius: 40px;
+  border: 1px solid #d4e0ec; background: #fff;
+  color: #4f6f8c; font-size: 0.88rem; font-weight: 500;
+  cursor: pointer; transition: all 0.18s ease;
+}
+.news-filter-btn:hover { background: #e9f0f9; }
+.news-filter-btn.active {
+  background: #e07a5f; color: #fff; border-color: #e07a5f;
+  box-shadow: 0 4px 12px rgba(224, 122, 95, 0.3);
 }
 
-.page-header h1 i {
-  color: #e07a5f;
-}
-
-.page-header p {
-  color: #6a8aa8;
-  font-size: 0.95rem;
-}
-
+/* 列表 */
 .news-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+  display: flex; flex-direction: column; gap: 1.1rem;
 }
 
 .news-item {
@@ -44,62 +42,54 @@
   transition: all 0.22s ease;
   animation: newsFade 0.4s ease both;
 }
-
 .news-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(30, 62, 92, 0.12);
   border-color: rgba(224, 122, 95, 0.3);
 }
-
 @keyframes newsFade {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.news-item .news-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 0.7rem;
-  font-size: 0.82rem;
-  color: #8aa3ba;
+.news-meta {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 0.8rem; margin-bottom: 0.7rem;
+  font-size: 0.8rem; color: #8aa3ba;
 }
+.news-tag {
+  padding: 0.2rem 0.7rem; border-radius: 20px;
+  font-weight: 600; font-size: 0.75rem;
+}
+.news-tag.tag-热点 { background: #fdecec; color: #c0503a; }
+.news-tag.tag-趣事 { background: #fdf6e3; color: #a67c00; }
+.news-tag.tag-通知 { background: #e9f0f9; color: #2c4a6e; }
+.news-tag.tag-感动 { background: #e8f6ec; color: #1e7a3e; }
 
-.news-item .news-tag {
-  background: #fdecec;
-  color: #c0503a;
-  padding: 0.2rem 0.7rem;
-  border-radius: 20px;
-  font-weight: 600;
-  font-size: 0.75rem;
+.news-meta span {
+  display: flex; align-items: center; gap: 0.3rem;
 }
 
 .news-item h3 {
-  font-size: 1.15rem;
-  color: #1e3e5c;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
+  font-size: 1.15rem; color: #1e3e5c;
+  margin-bottom: 0.5rem; font-weight: 700;
+  line-height: 1.4;
 }
-
 .news-item p {
-  font-size: 0.92rem;
-  color: #5b7d9e;
-  line-height: 1.7;
+  font-size: 0.92rem; color: #5b7d9e;
+  line-height: 1.75; white-space: pre-wrap;
 }
 
 .news-empty {
-  text-align: center;
-  padding: 4rem 1rem;
-  color: #8aa3ba;
+  text-align: center; padding: 4rem 1rem; color: #8aa3ba;
 }
-
 .news-empty i {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  opacity: 0.5;
+  font-size: 3rem; margin-bottom: 1rem;
+  opacity: 0.5; display: block;
 }
 
 @media (max-width: 520px) {
   .page-main { padding: 1.3rem 1rem; }
   .page-header h1 { font-size: 1.4rem; }
+  .news-item { padding: 1.2rem 1.3rem; }
 }
