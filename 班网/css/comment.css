@@ -1,4 +1,4 @@
-/* ========== comment.css ========== */
+/* ========== comment.css · 论坛 ========== */
 .page-main {
   flex: 1; padding: 2rem 1.5rem;
   max-width: 800px; width: 100%; margin: 0 auto;
@@ -22,6 +22,11 @@
   font-size: 0.92rem; font-weight: 600; color: #5c6bc0;
   margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.4rem;
 }
+.post-user {
+  margin-left: auto; font-weight: 400; font-size: 0.82rem;
+  color: #8aa3ba; background: #f0f5fb; padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+}
 .post-box textarea {
   width: 100%; min-height: 90px; border: 1.5px solid #d4e0ec;
   border-radius: 12px; padding: 0.8rem 1rem; font-size: 0.95rem;
@@ -31,6 +36,9 @@
 .post-box textarea:focus {
   border-color: #5c6bc0; background: #fff;
   box-shadow: 0 0 0 4px rgba(92, 107, 192, 0.1);
+}
+.post-box textarea:disabled {
+  background: #f7f9fc; cursor: not-allowed;
 }
 .post-box-footer {
   display: flex; align-items: center; justify-content: space-between;
@@ -43,8 +51,14 @@
   background: #5c6bc0; color: #fff; font-size: 0.9rem;
   font-weight: 600; cursor: pointer; transition: all 0.18s ease;
 }
-.btn-post:hover { background: #4a58a8; transform: translateY(-1px); }
-.btn-post:active { transform: scale(0.97); }
+.btn-post:hover:not(:disabled) { background: #4a58a8; transform: translateY(-1px); }
+.btn-post:disabled { opacity: 0.5; cursor: not-allowed; }
+.post-login-tip {
+  margin-top: 0.7rem; font-size: 0.82rem; color: #8aa3ba;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.post-login-tip a { color: #5c6bc0; font-weight: 600; }
+.post-login-tip.hidden { display: none; }
 
 /* 帖子列表 */
 .comment-list { display: flex; flex-direction: column; gap: 1rem; }
@@ -75,7 +89,7 @@
 .comment-time { font-size: 0.78rem; color: #8aa3ba; }
 .comment-content {
   font-size: 0.92rem; color: #4f6f8c; line-height: 1.7;
-  word-break: break-word;
+  word-break: break-word; white-space: pre-wrap;
 }
 .comment-actions {
   display: flex; gap: 1rem; margin-top: 0.8rem;
@@ -87,13 +101,12 @@
   display: flex; align-items: center; gap: 0.3rem;
   transition: color 0.15s;
 }
-.comment-actions button:hover { color: #5c6bc0; }
-.comment-actions button.liked { color: #e07a5f; }
+.comment-actions button:hover { color: #c0503a; }
 
 .comment-empty {
   text-align: center; padding: 3rem 1rem; color: #8aa3ba;
 }
-.comment-empty i { font-size: 2.5rem; opacity: 0.5; margin-bottom: 0.8rem; }
+.comment-empty i { font-size: 2.5rem; opacity: 0.5; margin-bottom: 0.8rem; display: block; }
 
 @media (max-width: 520px) {
   .page-main { padding: 1.3rem 1rem; }
