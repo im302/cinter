@@ -1,110 +1,119 @@
-/* ========== score.js · 分数页 ========== */
-(function () {
-  'use strict';
+/* ========== score.js · Supabase 德育分表格 ========== */
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-  // 模拟成绩数据
-  var SCORE_DATA = {
-    all: [
-      { subject: '语文', value: 128, full: 150, trend: 'up', change: '+5' },
-      { subject: '数学', value: 142, full: 150, trend: 'up', change: '+8' },
-      { subject: '英语', value: 135, full: 150, trend: 'flat', change: '0' },
-      { subject: '物理', value: 88, full: 100, trend: 'down', change: '-3' },
-      { subject: '化学', value: 92, full: 100, trend: 'up', change: '+2' },
-      { subject: '生物', value: 85, full: 100, trend: 'flat', change: '0' }
-    ],
-    chinese: [
-      { subject: '第一次月考', value: 118, full: 150, trend: 'up', change: '+6' },
-      { subject: '期中考试', value: 123, full: 150, trend: 'up', change: '+5' },
-      { subject: '第二次月考', value: 128, full: 150, trend: 'up', change: '+5' }
-    ],
-    math: [
-      { subject: '第一次月考', value: 130, full: 150, trend: 'up', change: '+10' },
-      { subject: '期中考试', value: 134, full: 150, trend: 'up', change: '+4' },
-      { subject: '第二次月考', value: 142, full: 150, trend: 'up', change: '+8' }
-    ],
-    english: [
-      { subject: '第一次月考', value: 132, full: 150, trend: 'flat', change: '0' },
-      { subject: '期中考试', value: 135, full: 150, trend: 'up', change: '+3' },
-      { subject: '第二次月考', value: 135, full: 150, trend: 'flat', change: '0' }
-    ]
-  };
+const supabaseUrl = 'https://poynieznxdyorpwmzlbn.supabase.co'
+const supabaseKey = 'sb_publishable_uchHS1UvFW_Pf0SRBgOxxQ_oqTj6wF9'
+const supabase = createClient(supabaseUrl, supabaseKey)
 
-  var RANK_DATA = [
-    { name: '张小明', score: 692 },
-    { name: '李小红', score: 685 },
-    { name: '王大力', score: 678 },
-    { name: '赵小燕', score: 670 },
-    { name: '刘小华', score: 665 }
-  ];
+/* ---------- DOM ---------- */
+const tbody = document.getElementById('scoreTbody')
+const searchInput = document.getElementById('scoreSearchInput')
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+/* ---------- 月份配置 ---------- */
+const MONTHS = [
+  { key: 'jan', label: '1月' },
+  { key: 'feb', label: '2月' },
+  { key: 'mar', label: '3月' },
+  { key: 'apr', label: '4月' },
+  { key: 'may', label: '5月' },
+  { key: 'jun', label: '6月' },
+  { key: 'jul', label: '7月' },
+  { key: 'aug', label: '8月' },
+  { key: 'sep', label: '9月' },
+  { key: 'oct', label: '10月' },
+  { key: 'nov', label: '11月' },
+  { key: 'dec', label: '12月' }
+]
+
+/* ---------- 状态 ---------- */
+let allScores = []
+
+/* ---------- 工具 ---------- */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function formatCell(val) {
+  const n = Number(val) || 0
+  if (n > 0) return '<span class="score-pos">+' + n + '</span>'
+  if (n < 0) return '<span class="score-neg">' + n + '</span>'
+  return '<span class="score-zero">0</span>'
+}
+
+function calcRowTotal(item) {
+  let sum = Number(item.base_score) || 0
+  MONTHS.forEach(m => {
+    sum += Number(item[m.key]) || 0
+  })
+  return sum
+}
+
+/* ---------- 渲染表格 ---------- */
+function render(filterText) {
+  if (!tbody) return
+
+  const text = (filterText || '').trim().toLowerCase()
+  const filtered = allScores.filter(s =>
+    !text || s.student_no.toLowerCase().includes(text)
+  )
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="14" style="text-align:center;padding:2rem;color:#8aa3ba;">' +
+      '<i class="fas fa-search"></i> 没有找到匹配的学号～</td></tr>'
+    return
   }
 
-  function renderScores(tab) {
-    var board = document.getElementById('scoreBoard');
-    if (!board) return;
+  let html = ''
+  filtered.forEach(item => {
+    html += '<tr>' +
+      '<td class="td-no">' + escapeHtml(item.student_no) + '</td>'
+    MONTHS.forEach(m => {
+      html += '<td>' + formatCell(item[m.key]) + '</td>'
+    })
+    html += '<td class="td-total">' + calcRowTotal(item) + '</td>' +
+    '</tr>'
+  })
+  tbody.innerHTML = html
+}
 
-    var data = SCORE_DATA[tab] || SCORE_DATA.all;
-    var html = '';
+/* ---------- 加载数据 ---------- */
+async function loadScores() {
+  if (tbody) {
+    tbody.innerHTML = '<tr><td colspan="14" style="text-align:center;padding:2rem;color:#8aa3ba;">' +
+      '<i class="fas fa-spinner fa-spin"></i> 正在加载…</td></tr>'
+  }
 
-    data.forEach(function (item) {
-      var trendIcon = 'fa-minus';
-      var trendClass = 'flat';
-      var trendText = '持平';
-      if (item.trend === 'up') {
-        trendIcon = 'fa-arrow-up';
-        trendClass = 'up';
-        trendText = '上升 ' + item.change;
-      } else if (item.trend === 'down') {
-        trendIcon = 'fa-arrow-down';
-        trendClass = 'down';
-        trendText = '下降 ' + item.change;
-      }
+  const { data, error } = await supabase
+    .from('moral_scores')
+    .select('*')
+    .order('student_no', { ascending: true })
 
-      html += '<div class="score-card">' +
-        '<div class="subject">' + escapeHtml(item.subject) + '</div>' +
-        '<div class="value">' + item.value + '<small> / ' + item.full + '</small></div>' +
-        '<div class="trend ' + trendClass + '"><i class="fas ' + trendIcon + '"></i> ' + trendText + '</div>' +
-      '</div>';
-    });
-
-    board.innerHTML = html;
-
-    // 总览时追加排名
-    if (tab === 'all') {
-      var rankHtml = '<div class="score-rank" style="grid-column:1 / -1;">' +
-        '<h3><i class="fas fa-trophy"></i> 班级排名（前五）</h3>';
-      RANK_DATA.forEach(function (r, i) {
-        rankHtml += '<div class="rank-item">' +
-          '<span class="rank-num">' + (i + 1) + '</span>' +
-          '<span class="rank-name">' + escapeHtml(r.name) + '</span>' +
-          '<span class="rank-score">' + r.score + ' 分</span>' +
-        '</div>';
-      });
-      rankHtml += '</div>';
-      board.innerHTML += rankHtml;
+  if (error) {
+    console.error('加载德育分失败：', error)
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="14" style="text-align:center;padding:2rem;color:#c0503a;">' +
+        '<i class="fas fa-triangle-exclamation"></i> 加载失败：' + escapeHtml(error.message) + '</td></tr>'
     }
+    return
   }
 
-  function init() {
-    var tabs = document.querySelectorAll('.score-tab');
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) { t.classList.remove('active'); });
-        tab.classList.add('active');
-        renderScores(tab.getAttribute('data-tab'));
-      });
-    });
-    renderScores('all');
-  }
+  allScores = data || []
+  render('')
+}
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+/* ---------- 初始化 ---------- */
+function init() {
+  if (searchInput) {
+    searchInput.addEventListener('input', () => render(searchInput.value))
   }
-})();
+  loadScores()
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init)
+} else {
+  init()
+}
