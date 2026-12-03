@@ -1,4 +1,4 @@
-/* ========== score.js · Supabase 德育分（只显示当月） ========== */
+/* ========== score.js · Supabase 德育分（只显示前一个月） ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
 const supabaseUrl = 'https://poynieznxdyorpwmzlbn.supabase.co'
@@ -16,11 +16,18 @@ const MONTH_KEYS = [
   'jan', 'feb', 'mar', 'apr', 'may', 'jun',
   'jul', 'aug', 'sep', 'oct', 'nov', 'dec'
 ]
+const MONTH_LABELS = [
+  '1月', '2月', '3月', '4月', '5月', '6月',
+  '7月', '8月', '9月', '10月', '11月', '12月'
+]
 
-/* 当前月份（1~12），按浏览器本地时间 */
-const currentMonth = new Date().getMonth() + 1
-const currentMonthKey = MONTH_KEYS[currentMonth - 1]
-const currentMonthLabel = currentMonth + '月'
+/* 计算“前一个月”：当前月 - 1，若为 0 则回到去年 12 月 */
+const now = new Date()
+const currentMonth = now.getMonth() + 1            // 1~12
+const prevMonth = currentMonth === 1 ? 12 : currentMonth - 1
+const prevMonthIndex = prevMonth - 1               // 0~11
+const prevMonthKey = MONTH_KEYS[prevMonthIndex]
+const prevMonthLabel = MONTH_LABELS[prevMonthIndex]
 
 /* ---------- 状态 ---------- */
 let allScores = []
@@ -42,8 +49,8 @@ function formatCell(val) {
 
 /* ---------- 设置表头 ---------- */
 function setHeader() {
-  if (monthTitle) monthTitle.textContent = currentMonthLabel + '德育分'
-  if (monthColHeader) monthColHeader.textContent = currentMonthLabel + '加减分'
+  if (monthTitle) monthTitle.textContent = prevMonthLabel + '德育分'
+  if (monthColHeader) monthColHeader.textContent = prevMonthLabel + '加减分'
 }
 
 /* ---------- 渲染表格 ---------- */
@@ -63,7 +70,7 @@ function render(filterText) {
 
   let html = ''
   filtered.forEach(item => {
-    const val = Number(item[currentMonthKey]) || 0
+    const val = Number(item[prevMonthKey]) || 0
     html += '<tr>' +
       '<td class="td-no">' + escapeHtml(item.student_no) + '</td>' +
       '<td>' + formatCell(val) + '</td>' +
@@ -80,10 +87,10 @@ async function loadScores() {
       '<i class="fas fa-spinner fa-spin"></i> 正在加载…</td></tr>'
   }
 
-  /* 只查需要的两列：学号 + 当月字段，减少数据传输 */
+  /* 只查需要的两列：学号 + 前一个月字段 */
   const { data, error } = await supabase
     .from('moral_scores')
-    .select('student_no, ' + currentMonthKey)
+    .select('student_no, ' + prevMonthKey)
     .order('student_no', { ascending: true })
 
   if (error) {
