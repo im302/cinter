@@ -2,54 +2,18 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'class_site_news';
-
-  // 默认八卦数据（首次访问时展示）
+  /* 八卦数据：直接改这里 */
   var DEFAULT_NEWS = [
     {
-  tag: '测试',                    // 热点 / 趣事 / 通知 / 感动
-  title: '这是一条测试八卦',
-  content: '我不知道写啥，可能有钱了会加上传功能吧',
-  author: '老班长',
-  date: '2026-12-03'
+      tag: '测试',
+      title: '这是一条测试八卦',
+      content: '我不知道写啥，可能有钱了会加上传功能吧',
+      author: '老班长',
+      date: '2026-12-03'
     }
   ];
 
-  function loadNews() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (e) { /* ignore */ }
-    return DEFAULT_NEWS.slice();
-  }
-
-  function renderNews(newsArray) {
-    var list = document.getElementById('newsList');
-    var empty = document.getElementById('newsEmpty');
-    if (!list) return;
-
-    if (!newsArray || newsArray.length === 0) {
-      list.innerHTML = '';
-      if (empty) empty.hidden = false;
-      return;
-    }
-
-    if (empty) empty.hidden = true;
-
-    var html = '';
-    newsArray.forEach(function (item) {
-      html += '<article class="news-item">' +
-        '<div class="news-meta">' +
-          '<span class="news-tag">' + escapeHtml(item.tag || '资讯') + '</span>' +
-          '<span><i class="fas fa-user"></i> ' + escapeHtml(item.author || '匿名') + '</span>' +
-          '<span><i class="fas fa-calendar"></i> ' + escapeHtml(item.date || '') + '</span>' +
-        '</div>' +
-        '<h3>' + escapeHtml(item.title || '无标题') + '</h3>' +
-        '<p>' + escapeHtml(item.content || '') + '</p>' +
-      '</article>';
-    });
-    list.innerHTML = html;
-  }
+  var currentFilter = 'all';
 
   function escapeHtml(str) {
     return String(str)
@@ -60,8 +24,54 @@
       .replace(/'/g, '&#39;');
   }
 
+  function renderNews() {
+    var list = document.getElementById('newsList');
+    var empty = document.getElementById('newsEmpty');
+    if (!list) return;
+
+    var filtered = currentFilter === 'all'
+      ? DEFAULT_NEWS
+      : DEFAULT_NEWS.filter(function (n) { return n.tag === currentFilter; });
+
+    if (!filtered.length) {
+      list.innerHTML = '';
+      if (empty) empty.hidden = false;
+      return;
+    }
+
+    if (empty) empty.hidden = true;
+
+    var html = '';
+    filtered.forEach(function (item) {
+      var tag = item.tag || '资讯';
+      html += '<article class="news-item">' +
+        '<div class="news-meta">' +
+          '<span class="news-tag tag-' + escapeHtml(tag) + '">' + escapeHtml(tag) + '</span>' +
+          '<span><i class="fas fa-user"></i> ' + escapeHtml(item.author || '匿名') + '</span>' +
+          '<span><i class="fas fa-calendar"></i> ' + escapeHtml(item.date || '') + '</span>' +
+        '</div>' +
+        '<h3>' + escapeHtml(item.title || '无标题') + '</h3>' +
+        '<p>' + escapeHtml(item.content || '') + '</p>' +
+      '</article>';
+    });
+    list.innerHTML = html;
+  }
+
   function init() {
-    renderNews(loadNews());
+    var filter = document.getElementById('newsFilter');
+    if (filter) {
+      filter.querySelectorAll('.news-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filter.querySelectorAll('.news-filter-btn').forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter');
+          renderNews();
+        });
+      });
+    }
+    renderNews();
   }
 
   if (document.readyState === 'loading') {
