@@ -1,113 +1,152 @@
-/* ========== score.css ========== */
+/* ========== score.css · 德育分表格 ========== */
 .page-main {
-  flex: 1;
-  padding: 2rem 1.5rem;
-  max-width: 900px;
-  width: 100%;
-  margin: 0 auto;
+  flex: 1; padding: 2rem 1.5rem;
+  max-width: 1100px; width: 100%; margin: 0 auto;
 }
-
-.page-header { margin-bottom: 1.8rem; }
+.page-header { margin-bottom: 1.4rem; }
 .page-header h1 {
   font-size: 1.8rem; color: #1e3e5c;
   display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem;
 }
-.page-header h1 i { color: #3d8b7d; }
+.page-header h1 i { color: #d9a441; }
 .page-header p { color: #6a8aa8; font-size: 0.95rem; }
 
-/* 标签页 */
-.score-tabs {
-  display: flex; gap: 0.5rem; margin-bottom: 1.5rem;
-  flex-wrap: wrap;
+/* 搜索 */
+.score-search {
+  position: relative; margin-bottom: 1.3rem;
+  max-width: 320px;
 }
-.score-tab {
-  padding: 0.5rem 1.2rem; border-radius: 40px;
-  border: 1px solid #d4e0ec; background: #fff;
-  color: #4f6f8c; font-size: 0.9rem; font-weight: 500;
-  cursor: pointer; transition: all 0.18s ease;
+.score-search i {
+  position: absolute; left: 1rem; top: 50%;
+  transform: translateY(-50%); color: #8aa3ba; font-size: 0.9rem;
 }
-.score-tab:hover { background: #e9f0f9; }
-.score-tab.active {
-  background: #3d8b7d; color: #fff; border-color: #3d8b7d;
-  box-shadow: 0 4px 12px rgba(61, 139, 125, 0.3);
+.score-search input {
+  width: 100%; padding: 0.7rem 1rem 0.7rem 2.5rem;
+  border-radius: 40px; border: 1.5px solid #d4e0ec;
+  background: #fff; font-size: 0.92rem; color: #1e3e5c;
+  outline: none; transition: all 0.18s ease;
 }
-
-/* 成绩板 */
-.score-board {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1.2rem;
+.score-search input:focus {
+  border-color: #d9a441;
+  box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.1);
 }
 
-.score-card {
-  background: #fff; border-radius: 18px;
-  padding: 1.4rem; border: 1px solid rgba(200, 215, 230, 0.5);
-  box-shadow: 0 4px 14px rgba(30, 62, 92, 0.06);
-  transition: all 0.22s ease;
-  animation: scoreFade 0.4s ease both;
-}
-.score-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(30, 62, 92, 0.12);
-}
-@keyframes scoreFade {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.score-card .subject {
-  font-size: 0.85rem; color: #6a8aa8;
-  margin-bottom: 0.6rem; font-weight: 500;
-}
-.score-card .value {
-  font-size: 2.2rem; font-weight: 700;
-  color: #1e3e5c; line-height: 1;
-  margin-bottom: 0.3rem;
-}
-.score-card .value small {
-  font-size: 0.9rem; color: #8aa3ba; font-weight: 400;
-}
-.score-card .trend {
-  font-size: 0.82rem; display: flex; align-items: center; gap: 0.3rem;
-}
-.score-card .trend.up { color: #3d8b7d; }
-.score-card .trend.down { color: #e07a5f; }
-.score-card .trend.flat { color: #8aa3ba; }
-
-/* 排名条 */
-.score-rank {
-  margin-top: 1.5rem;
-  background: #fff; border-radius: 18px; padding: 1.4rem;
+/* 表格 */
+.score-table-wrap {
+  background: #fff;
+  border-radius: 16px;
   border: 1px solid rgba(200, 215, 230, 0.5);
   box-shadow: 0 4px 14px rgba(30, 62, 92, 0.06);
+  overflow-x: auto;
 }
-.score-rank h3 {
-  font-size: 1.05rem; color: #1e3e5c; margin-bottom: 1rem;
-  display: flex; align-items: center; gap: 0.5rem;
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 900px;
 }
-.score-rank h3 i { color: #d9a441; }
-.rank-item {
-  display: flex; align-items: center; gap: 0.8rem;
-  padding: 0.6rem 0; border-bottom: 1px dashed #e4eef8;
-  font-size: 0.9rem; color: #4f6f8c;
+
+.score-table thead th {
+  background: #f4f8fd;
+  color: #2c4a6e;
+  font-weight: 600;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  border-bottom: 2px solid #d4e0ec;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
-.rank-item:last-child { border-bottom: none; }
-.rank-num {
-  width: 26px; height: 26px; border-radius: 50%;
-  background: #eef4fa; color: #3d8b7d;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+
+.score-table thead th.th-no {
+  text-align: left;
+  padding-left: 1rem;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #f4f8fd;
 }
-.rank-item:nth-child(1) .rank-num { background: #ffd86b; color: #a67c00; }
-.rank-item:nth-child(2) .rank-num { background: #d4e0ec; color: #4f6f8c; }
-.rank-item:nth-child(3) .rank-num { background: #f0d0b0; color: #a0602a; }
-.rank-name { flex: 1; }
-.rank-score { font-weight: 700; color: #1e3e5c; }
+
+.score-table thead th.th-total {
+  background: #fdf6e3;
+  color: #a67c00;
+}
+
+.score-table tbody td {
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid #eef4fa;
+  white-space: nowrap;
+}
+
+.score-table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.score-table tbody td.td-no {
+  text-align: left;
+  padding-left: 1rem;
+  font-weight: 600;
+  color: #1e3e5c;
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 1;
+}
+
+.score-table tbody tr:hover td.td-no {
+  background: #fbfdff;
+}
+
+/* 分数颜色 */
+.score-pos { color: #1e7a3e; font-weight: 600; }
+.score-neg { color: #c0503a; font-weight: 600; }
+.score-zero { color: #c5d3e0; }
+
+/* 总分列 */
+.td-total {
+  font-weight: 700;
+  color: #d9a441;
+  background: #fffdf7;
+  font-size: 0.95rem;
+}
+
+/* 表尾合计行 */
+.score-table tfoot td {
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  background: #f8fafd;
+  border-top: 2px solid #d4e0ec;
+  font-weight: 600;
+  color: #4f6f8c;
+}
+.score-table tfoot td:first-child {
+  text-align: left;
+  padding-left: 1rem;
+}
+
+/* 说明 */
+.score-note {
+  margin-top: 1.4rem;
+  background: #eef4fa;
+  border: 1px solid #d4e0ec;
+  border-radius: 14px;
+  padding: 1rem 1.3rem;
+  font-size: 0.85rem;
+  color: #4f6f8c;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.6;
+}
+.score-note i { color: #3e7bb6; margin-top: 0.15rem; }
 
 @media (max-width: 520px) {
   .page-main { padding: 1.3rem 1rem; }
   .page-header h1 { font-size: 1.4rem; }
-  .score-board { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-  .score-card { padding: 1.1rem; }
-  .score-card .value { font-size: 1.7rem; }
+  .score-table { font-size: 0.8rem; }
+  .score-table thead th,
+  .score-table tbody td { padding: 0.5rem 0.35rem; }
 }
