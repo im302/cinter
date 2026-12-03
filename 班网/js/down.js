@@ -1,8 +1,8 @@
 /* ========== down.js · 直接列出 Storage 文件 ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
-const supabaseKey = 'sb_publishable_Zj-tKtnZ7mOkvXS8He156A_QbB1Csuf'
+const supabaseUrl = 'https://poynieznxdyorpwmzlbn.supabase.co'
+const supabaseKey = 'sb_publishable_uchHS1UvFW_Pf0SRBgOxxQ_oqTj6wF9'
 const supabase = createClient(supabaseUrl, supabaseKey)
 
 const BUCKET = 'class-files'
@@ -106,7 +106,7 @@ async function loadFiles() {
     if (error) throw error
 
     allFiles = (data || [])
-      .filter(f => f.name && f.id)   // 过滤掉文件夹占位
+      .filter(f => f.name && f.id)
       .map(f => {
         const { data: urlData } = supabase.storage
           .from(BUCKET)
