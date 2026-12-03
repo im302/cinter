@@ -29,13 +29,22 @@
       <p>班级里的趣事、热点和最新动态，都在这里。</p>
     </div>
 
-    <div class="news-list" id="newsList">
-      <!-- 由 JS 渲染 -->
+    <!-- 分类筛选 -->
+    <div class="news-filter" id="newsFilter">
+      <button class="news-filter-btn active" data-filter="all">全部</button>
+      <button class="news-filter-btn" data-filter="热点">热点</button>
+      <button class="news-filter-btn" data-filter="趣事">趣事</button>
+      <button class="news-filter-btn" data-filter="通知">通知</button>
+      <button class="news-filter-btn" data-filter="感动">感动</button>
     </div>
 
+    <!-- 列表 -->
+    <div class="news-list" id="newsList"></div>
+
+    <!-- 空状态 -->
     <div class="news-empty" id="newsEmpty" hidden>
       <i class="fas fa-inbox"></i>
-      <p>暂时没有八卦，快去论坛发起话题吧！</p>
+      <p>这个分类下暂时没有内容～</p>
     </div>
   </main>
 
