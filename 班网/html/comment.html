@@ -30,24 +30,31 @@
     </div>
 
     <!-- 发帖区 -->
-    <div class="post-box">
+    <div class="post-box" id="postBox">
       <div class="post-box-header">
         <i class="fas fa-pen"></i> 发表新帖
+        <span class="post-user" id="postUser">未登录</span>
       </div>
-      <textarea id="postContent" placeholder="说点什么吧…" maxlength="500"></textarea>
+      <textarea id="postContent" placeholder="说点什么吧…" maxlength="500" disabled></textarea>
       <div class="post-box-footer">
         <span class="post-count"><span id="charCount">0</span>/500</span>
-        <button class="btn-post" id="postBtn"><i class="fas fa-paper-plane"></i> 发布</button>
+        <button class="btn-post" id="postBtn" disabled><i class="fas fa-paper-plane"></i> 发布</button>
+      </div>
+      <div class="post-login-tip" id="postLoginTip">
+        <i class="fas fa-info-circle"></i> 请先 <a href="login.html">登录</a> 后发帖
       </div>
     </div>
 
     <!-- 帖子列表 -->
     <div class="comment-list" id="commentList">
-      <!-- 由 JS 渲染 -->
+      <div class="comment-empty">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>正在加载帖子…</p>
+      </div>
     </div>
   </main>
 
   <script src="../js/taskbar.js"></script>
-  <script src="../js/comment.js"></script>
+  <script type="module" src="../js/comment.js"></script>
 </body>
 </html>
