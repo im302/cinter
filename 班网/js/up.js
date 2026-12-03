@@ -1,8 +1,8 @@
 /* ========== up.js · Supabase Storage 上传版 ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
-const supabaseKey = 'sb_publishable_Zj-tKtnZ7mOkvXS8He156A_QbB1Csuf'
+const supabaseUrl = 'https://poynieznxdyorpwmzlbn.supabase.co'
+const supabaseKey = 'sb_publishable_uchHS1UvFW_Pf0SRBgOxxQ_oqTj6wF9'
 const supabase = createClient(supabaseUrl, supabaseKey)
 
 const BUCKET = 'class-files'
@@ -170,7 +170,6 @@ async function addFiles(fileList) {
 
 /* ---------- 初始化 ---------- */
 function init() {
-  // 全局阻止浏览器默认拖放（防止打开 file:///）
   ;['dragover', 'drop'].forEach(evt => {
     document.addEventListener(evt, e => e.preventDefault())
   })
