@@ -25,8 +25,8 @@
 
   <main class="page-main">
     <div class="page-header">
-      <h1><i class="fas fa-award"></i> 德育分</h1>
-      <p>按学号 + 月份记录加减分，共 55 人。</p>
+      <h1><i class="fas fa-award"></i> <span id="monthTitle">当月德育分</span></h1>
+      <p>按学号记录本月加减分，共 55 人。</p>
     </div>
 
     <!-- 搜索 -->
@@ -41,14 +41,12 @@
         <thead>
           <tr>
             <th class="th-no">学号</th>
-            <th>1月</th><th>2月</th><th>3月</th><th>4月</th>
-            <th>5月</th><th>6月</th><th>7月</th><th>8月</th>
-            <th>9月</th><th>10月</th><th>11月</th><th>12月</th>
-            <th class="th-total">总分</th>
+            <th id="monthColHeader">本月加减分</th>
+            <th class="th-total">本月合计</th>
           </tr>
         </thead>
         <tbody id="scoreTbody">
-          <tr><td colspan="14" style="text-align:center;padding:2rem;color:#8aa3ba;">
+          <tr><td colspan="3" style="text-align:center;padding:2rem;color:#8aa3ba;">
             <i class="fas fa-spinner fa-spin"></i> 正在加载…
           </td></tr>
         </tbody>
@@ -57,7 +55,7 @@
 
     <div class="score-note">
       <i class="fas fa-circle-info"></i>
-      基础分 100 分，每月加减分累加即为总分。正数显示为绿色 +，负数显示为红色 -。
+      当前只显示当月德育分。正数显示为绿色 +，负数显示为红色 -，0 为灰色。
     </div>
   </main>
 
