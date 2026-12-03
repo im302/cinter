@@ -1,11 +1,10 @@
 /* ========== login.js · Supabase Auth · 昵称版 ========== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const supabaseUrl = 'https://pukiaygcoibthfmexrpc.supabase.co'
-const supabaseKey = 'sb_publishable_Zj-tKtnZ7mOkvXS8He156A_QbB1Csuf'
+const supabaseUrl = 'https://poynieznxdyorpwmzlbn.supabase.co'
+const supabaseKey = 'sb_publishable_uchHS1UvFW_Pf0SRBgOxxQ_oqTj6wF9'
 const supabase = createClient(supabaseUrl, supabaseKey)
 
-/* 假邮箱后缀：用合规顶级域名，不能是 .local/.test */
 const FAKE_EMAIL_DOMAIN = '@class.com'
 
 /* ---------- DOM ---------- */
