@@ -20,7 +20,7 @@
 
   /* ---------- 配置 ---------- */
   var CLICK_TARGET   = 5;                      // 需要点击的次数
-  var ADMIN_NICKNAME = 'admin';                // 管理员昵称
+  var ADMIN_NICKNAME = 'old_squad_leader';  // 与 egg.js 保持一致               // 管理员昵称
   var ADMIN_PAGE     = 'admin.html';           // 管理员页面
   var COUNT_KEY      = 'class_site_egg_count'; // 彩蛋发现次数
   var FOUND_KEY      = 'class_site_egg_found'; // 是否已发现过
